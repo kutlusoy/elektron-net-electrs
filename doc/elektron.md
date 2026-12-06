@@ -114,5 +114,7 @@ Error codes used by this server:
   lands, the index can only be built by syncing blocks that are still within
   the daemon's retention window.
 - **§3.3 network identity**: mainnet bech32 HRP `be`; base58 prefixes and the
-  RPC port already match Bitcoin's and need no override. (electrs itself works
-  on scripthashes, so this mainly affects log/debug output.)
+  RPC port already match Bitcoin's and need no override. The test networks use
+  `tbe` (Testnet, Testnet4, Signet) and `rbe` (regtest) instead of Bitcoin's
+  `tb` and `bcrt`. (electrs itself works on scripthashes and never parses an
+  address, so this only affects log/debug output; no code change is needed.)
