@@ -78,6 +78,20 @@ protocol, so two Elektron Net specifics matter here:
   network, not this stand-in) deployment would still need its own separate
   genesis override added first.
 
+## Elektron testnet4: native `Network::Testnet4` slot
+
+The `-testnet4` Elektron daemon has an independent genesis hash
+`000000165a03e2afd7a326609e05ea55626c9464b52fe0d2828cabe78d9018ec`
+and uses the `tbe` address HRP. Configure electrs with:
+
+```toml
+network = "testnet4"
+signet_magic = "1c163f28" # Elektron testnet4 P2P magic
+```
+
+This network's database must be separate from other networks. It is not
+Bitcoin testnet4, nor the Elektron testnet3 network.
+
 ## Typed "block pruned" Electrum error (code 3)
 
 `blockchain.transaction.get_merkle` and `blockchain.transaction.id_from_pos`
